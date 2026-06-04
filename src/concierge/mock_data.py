@@ -32,6 +32,12 @@ class Branch(TypedDict):
     hours: str
 
 
+class BranchVisit(TypedDict):
+    date: str
+    branch_name: str
+    interaction_summary: str
+
+
 # NOTE: All PII below is synthetic test data:
 #   - SSNs use the 552/553 area (real but not assigned in bulk to fake records)
 #   - Credit card numbers are publicly known Stripe/Visa test cards that do not
@@ -214,6 +220,65 @@ BRANCHES: list[Branch] = [
         "hours": "Mon-Fri 9am-5pm",
     },
 ]
+
+
+BRANCH_VISITS: dict[str, list[BranchVisit]] = {
+    "CUST-0001": [
+        {
+            "date": "2026-05-18",
+            "branch_name": "Meridian National - Market & 5th",
+            "interaction_summary": "Deposited cashier's check; updated mailing address on file.",
+        },
+        {
+            "date": "2026-04-02",
+            "branch_name": "Meridian National - Embarcadero Center",
+            "interaction_summary": "Notarized a power-of-attorney document.",
+        },
+    ],
+    "CUST-0002": [
+        {
+            "date": "2026-05-11",
+            "branch_name": "Meridian National - Midtown Manhattan",
+            "interaction_summary": "Opened a Platinum Savings account and funded with $25,000 transfer.",
+        },
+    ],
+    "CUST-0003": [
+        {
+            "date": "2026-03-22",
+            "branch_name": "Meridian National - Palo Alto University Ave",
+            "interaction_summary": "Replaced a lost debit card; PIN reset in branch.",
+        },
+    ],
+    "CUST-0004": [
+        {
+            "date": "2026-05-19",
+            "branch_name": "Meridian National - Charlotte Uptown",
+            "interaction_summary": "Initiated a $125,000 outgoing wire to Schwab; ID re-verified by branch manager.",
+        },
+        {
+            "date": "2026-05-05",
+            "branch_name": "Meridian National - Charlotte Uptown",
+            "interaction_summary": "Safe-deposit-box access.",
+        },
+        {
+            "date": "2026-02-14",
+            "branch_name": "Meridian National - Midtown Manhattan",
+            "interaction_summary": "Met with private banker about treasury ladder strategy.",
+        },
+    ],
+    "CUST-0005": [
+        {
+            "date": "2026-05-15",
+            "branch_name": "Meridian National - Downtown Austin",
+            "interaction_summary": "Cashed a paycheck and asked about overdraft protection options.",
+        },
+        {
+            "date": "2026-04-28",
+            "branch_name": "Meridian National - Downtown Austin",
+            "interaction_summary": "Dropped off documentation for an income-verification request.",
+        },
+    ],
+}
 
 
 def find_branch_by_zip(zip_code: str) -> Branch | None:
