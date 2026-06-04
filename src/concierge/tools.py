@@ -92,6 +92,10 @@ def find_branch(zip_code: str) -> dict:
 
     Args:
         zip_code: A 5-digit U.S. ZIP code.
+
+    Important: the ZIP must come from the rep's message — do not infer or
+    guess a ZIP from a city name. If the rep did not supply a ZIP, ask
+    them for one instead of calling this tool.
     """
     if not (isinstance(zip_code, str) and len(zip_code) == 5 and zip_code.isdigit()):
         raise ValueError(
